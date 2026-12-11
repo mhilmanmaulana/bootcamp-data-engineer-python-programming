@@ -1,0 +1,12 @@
+
+target/
+dbt_packages/
+logs/
+.env
+
+.DS_Store
+AssignmentDay25/olistPipeline/.venv/
+AssignmentDay25/olistPipeline/logs/
+**/target/
+**/dbt_packages/
+*.csv

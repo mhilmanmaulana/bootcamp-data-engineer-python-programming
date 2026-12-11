@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: olist_raw
+    schema: olist_dw
+    tables:
+      - name: orders
+      - name: order_items
+      - name: customers
+      - name: products
+      - name: order_payments
