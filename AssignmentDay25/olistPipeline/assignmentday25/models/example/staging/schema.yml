@@ -1,0 +1,90 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Data pelanggan yang dibersihkan dari tabel raw."
+    columns:
+      - name: customer_id
+        description: "ID pelanggan pada tabel transaksi."
+      - name: customer_unique_id
+        description: "ID unik pelanggan lintas transaksi."
+      - name: customer_zip_code_prefix
+        description: "Awalan kode pos pelanggan."
+      - name: customer_city
+        description: "Kota pelanggan."
+      - name: customer_state
+        description: "Kode negara bagian pelanggan."
+
+  - name: stg_orders
+    description: "Data pesanan dengan kolom tanggal yang sudah dikonversi."
+    columns:
+      - name: order_id
+        description: "ID unik pesanan."
+      - name: customer_id
+        description: "ID pelanggan yang membuat pesanan."
+      - name: order_status
+        description: "Status pesanan dalam huruf kecil."
+      - name: order_purchase_timestamp
+        description: "Waktu pesanan dibuat."
+      - name: order_approved_at
+        description: "Waktu pembayaran pesanan disetujui."
+      - name: order_delivered_carrier_date
+        description: "Waktu pesanan diserahkan ke kurir."
+      - name: order_delivered_customer_date
+        description: "Waktu pesanan diterima pelanggan."
+      - name: order_estimated_delivery_date
+        description: "Perkiraan tanggal pengiriman."
+
+  - name: stg_order_items
+    description: "Rincian item pada setiap pesanan; satu baris per item pesanan."
+    columns:
+      - name: order_id
+        description: "ID pesanan pemilik item."
+      - name: order_item_id
+        description: "Nomor urut item dalam pesanan."
+      - name: product_id
+        description: "ID produk."
+      - name: seller_id
+        description: "ID penjual."
+      - name: shipping_limit_date
+        description: "Batas waktu penyerahan barang ke kurir."
+      - name: price
+        description: "Harga item."
+      - name: freight_value
+        description: "Biaya pengiriman item."
+
+  - name: stg_order_payments
+    description: "Rincian pembayaran untuk setiap pesanan."
+    columns:
+      - name: order_id
+        description: "ID pesanan yang dibayar."
+      - name: payment_sequential
+        description: "Urutan pembayaran dalam pesanan."
+      - name: payment_type
+        description: "Jenis metode pembayaran dalam huruf kecil."
+      - name: payment_installments
+        description: "Jumlah cicilan pembayaran."
+      - name: payment_value
+        description: "Nilai pembayaran."
+
+  - name: stg_products
+    description: "Data produk dengan nama kolom dan tipe data yang dirapikan."
+    columns:
+      - name: product_id
+        description: "ID unik produk."
+      - name: product_category_name
+        description: "Nama kategori produk."
+      - name: product_name_length
+        description: "Panjang nama produk."
+      - name: product_description_length
+        description: "Panjang deskripsi produk."
+      - name: product_photos_qty
+        description: "Jumlah foto produk."
+      - name: product_weight_g
+        description: "Berat produk dalam gram."
+      - name: product_length_cm
+        description: "Panjang produk dalam sentimeter."
+      - name: product_height_cm
+        description: "Tinggi produk dalam sentimeter."
+      - name: product_width_cm
+        description: "Lebar produk dalam sentimeter."

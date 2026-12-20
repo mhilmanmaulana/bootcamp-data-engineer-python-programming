@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "Satu baris per pesanan, berisi ringkasan item dan pembayaran."
+    columns:
+      - name: order_id
+        description: "ID unik pesanan."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "ID pelanggan yang membuat pesanan."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: order_status
+        description: "Status terkini pesanan."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['delivered', 'shipped', 'canceled', 'unavailable', 'invoiced', 'processing', 'created', 'approved']
+
+  - name: dim_customers
+    description: "Satu baris per pelanggan."
+    columns:
+      - name: customer_id
+        description: "ID pelanggan pada transaksi."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_unique_id
+        description: "ID unik pelanggan lintas transaksi."
+        data_tests:
+          - not_null

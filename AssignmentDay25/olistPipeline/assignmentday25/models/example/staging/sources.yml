@@ -2,10 +2,16 @@ version: 2
 
 sources:
   - name: olist_raw
+    description: "Data mentah e-commerce Olist yang dimuat ke schema olist_dw."
     schema: olist_dw
     tables:
-      - name: orders
-      - name: order_items
       - name: customers
-      - name: products
+        description: "Data pelanggan Olist."
+      - name: orders
+        description: "Data pesanan pelanggan."
+      - name: order_items
+        description: "Rincian produk pada setiap pesanan."
       - name: order_payments
+        description: "Rincian pembayaran untuk setiap pesanan."
+      - name: products
+        description: "Data produk yang dijual."
